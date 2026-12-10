@@ -744,8 +744,8 @@ pub fn merge_informative_null_columns(
         if let DataType::Struct(fields) = col.dtype() {
             let has_indicator = fields
                 .iter()
-                .any(|f| f.name().as_str() == "null_indicator" && *f.dtype() == DataType::String);
-            let has_value_field = fields.iter().any(|f| f.name().as_str() == name.as_str());
+                .any(|(n, dt)| n.as_str() == "null_indicator" && *dt == DataType::String);
+            let has_value_field = fields.iter().any(|(n, _)| n.as_str() == name.as_str());
             if fields.len() == 2 && has_indicator && has_value_field {
                 let sc = col.struct_().map_err(|e| Error::ParseError(e.to_string()))?;
                 let value_field = sc

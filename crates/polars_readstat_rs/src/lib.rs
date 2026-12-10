@@ -319,7 +319,7 @@ pub(crate) fn build_indicator_schema(
             let mut schema = Schema::with_capacity(base.len());
             for (name, dtype) in base.iter() {
                 if pair_set.contains(name.as_str()) {
-                    let struct_dtype = DataType::Struct(vec![
+                    let struct_dtype = DataType::new_struct([
                         Field::new(name.clone(), dtype.clone()),
                         Field::new("null_indicator".into(), DataType::String),
                     ]);

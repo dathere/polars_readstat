@@ -1516,7 +1516,7 @@ pub fn schema_from_sas_metadata(
                         .unwrap_or(DataType::Float64);
                     schema.with_column(
                         main.as_str().into(),
-                        DataType::Struct(vec![
+                        DataType::new_struct([
                             Field::new(main.as_str().into(), main_dt),
                             Field::new("null_indicator".into(), DataType::String),
                         ]),

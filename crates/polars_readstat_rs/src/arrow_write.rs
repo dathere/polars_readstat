@@ -163,11 +163,11 @@ impl ArrowTableBuilder {
             .map(|f| {
                 let dtype = match &f.dtype {
                     ArrowDataType::Decimal(..) => DataType::Float64,
-                    other => DataType::from_arrow_dtype(other),
+                    other => DataType::from_arrow_dtype(other)?,
                 };
-                Column::from(Series::new_empty(f.name.clone(), &dtype))
+                Ok(Column::from(Series::new_empty(f.name.clone(), &dtype)))
             })
-            .collect();
+            .collect::<PolarsResult<Vec<_>>>()?;
         DataFrame::new(0, columns)
     }
 
