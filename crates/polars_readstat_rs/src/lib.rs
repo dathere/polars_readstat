@@ -627,7 +627,7 @@ pub fn readstat_schema(
     path: impl AsRef<Path>,
     opts: Option<ScanOptions>,
     format: Option<ReadStatFormat>,
-) -> polars::prelude::PolarsResult<polars::prelude::SchemaRef> {
+) -> polars::prelude::PolarsResult<std::sync::Arc<polars::prelude::Schema>> {
     readstat_scan(path, opts, format)?.collect_schema()
 }
 

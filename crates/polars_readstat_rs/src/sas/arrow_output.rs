@@ -13,7 +13,7 @@ use polars_arrow::ffi::{
 use std::path::Path;
 use std::sync::Arc;
 
-fn build_struct_field(schema: &SchemaRef) -> ArrowField {
+fn build_struct_field(schema: &Arc<Schema>) -> ArrowField {
     let arrow_schema = schema.to_arrow(CompatLevel::newest());
     let arrow_fields: Vec<ArrowField> = arrow_schema.iter_values().cloned().collect();
     let struct_dtype = ArrowDataType::Struct(arrow_fields);

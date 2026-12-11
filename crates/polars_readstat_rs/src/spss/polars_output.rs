@@ -514,7 +514,7 @@ impl AnonymousScan for SpssScan {
         }
     }
 
-    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<SchemaRef> {
+    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<Arc<Schema>> {
         let reader = SpssReader::open(&self.path)
             .map_err(|e| PolarsError::ComputeError(e.to_string().into()))?;
         let schema = schema_from_spss_metadata(

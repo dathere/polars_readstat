@@ -490,7 +490,7 @@ impl AnonymousScan for StataScan {
         }
     }
 
-    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<SchemaRef> {
+    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<Arc<Schema>> {
         let reader = StataReader::open(&self.path)
             .map_err(|e| PolarsError::ComputeError(e.to_string().into()))?;
         let schema = schema_from_stata_metadata(

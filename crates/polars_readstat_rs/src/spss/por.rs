@@ -618,7 +618,7 @@ impl AnonymousScan for PorScan {
         Ok(df)
     }
 
-    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<SchemaRef> {
+    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<Arc<Schema>> {
         let file = File::open(&self.path)
             .map_err(|e| PolarsError::ComputeError(e.to_string().into()))?;
         let reader = BufReader::with_capacity(1 << 16, file);

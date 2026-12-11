@@ -1427,7 +1427,7 @@ impl AnonymousScan for SasScan {
     }
 
     // FIX: method signature updated to include Option<usize>
-    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<SchemaRef> {
+    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<Arc<Schema>> {
         let reader = Sas7bdatReader::open(&self.path)
             .map_err(|e| PolarsError::ComputeError(e.to_string().into()))?;
         let schema = schema_from_sas_metadata(

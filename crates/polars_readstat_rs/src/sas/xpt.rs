@@ -909,7 +909,7 @@ impl AnonymousScan for XptScan {
         self
     }
 
-    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<SchemaRef> {
+    fn schema(&self, _n_rows: Option<usize>) -> PolarsResult<Arc<Schema>> {
         let mut schema = build_schema(&self.col_plan);
         if let Some(ref name) = self.row_index_name {
             schema = crate::append_row_index_schema(schema, name)?;
